@@ -1,0 +1,9 @@
+# Task 2: Bug-Fix Sprint with a Fix Log
+
+| Ticket | Status | Root cause (why it happened) | Fix (file and what I changed) | How I checked | Commit |
+| --- | --- | --- | --- | --- | --- |
+| WEB-106 | Fixed | A later rule, `.status-list .badge`, has the same specificity as `.badge.delayed` and `.badge.cancelled`, so it overrode their colours with green. | `css/style.css`: removed `background` and `color` from `.status-list .badge`. | Home page: Running is green, Delayed amber, Cancelled red, and the words are still there. | https://github.com/Anilkoottanad/nadipaar-website/commit/aa020c8cf8ab3b263d63eba7f113389d856df780 |
+| WEB-107 | Fixed | The photo had full width but a fixed height of 260px, so its shape changed with the screen width. | `css/style.css`: changed `height: 260px` to `height: auto` in `.jetty-photo img`. | Jetties page at narrow and wide widths: the photo keeps its shape. | https://github.com/Anilkoottanad/nadipaar-website/commit/79ee1ace5d8daeccc747b1b3bfa2cb266011bee2 |
+| WEB-108 | Fixed | The Lohapul section had `id="kaithi-ghat"` (a duplicate), so the `#lohapul` link had no target. | `jetties.html`: changed the section id to `lohapul`. | Tapped Lohapul and Kaithi Ghat in the list: each jumps to its own section. | https://github.com/Anilkoottanad/nadipaar-website/commit/921df68324625c7ebdaa6f1aa325b5a83ade847b |
+| WEB-110 | Fixed | `format()` joined the hour and minute numbers without leading zeros. | `js/next-ferry.js`: added `padStart(2, '0')` to hours and minutes. | Home page: next boat times show as HH:MM. | https://github.com/Anilkoottanad/nadipaar-website/commit/0c5744bf0d5a2cedc36e37c68855af03af442a23 |
+| WEB-112 | Fixed | The page title was left as `Untitled` and there was no description. | `fares.html`: added a clear title and a meta description. | Browser tab shows the new title; description is in the page head. | https://github.com/Anilkoottanad/nadipaar-website/commit/8cc72539dcd3fef43846f006276b7c37d5be25d9 |
